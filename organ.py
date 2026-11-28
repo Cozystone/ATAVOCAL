@@ -122,7 +122,13 @@ def _render(
 
 class Mouth:
     def __init__(
-        self, rate=16000, size=1.0, sections=None, shaped=False, resonant=False, clear=False
+        self,
+        rate=16000,
+        size=1.0,
+        sections=None,
+        shaped=False,
+        resonant=False,
+        clear=False,
     ):
         if rate not in (16000, 24000, 48000) or not 0.7 <= size <= 1.5:
             raise ValueError("unsupported sample rate or tract scale")
