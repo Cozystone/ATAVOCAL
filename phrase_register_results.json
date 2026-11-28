@@ -1,0 +1,31 @@
+{
+  "seconds": 3.446833333333333,
+  "answer": "마당에 작은 의자가 있다",
+  "clips": {
+    "A": {
+      "route": "neutral",
+      "quiet_ms": [
+        70,
+        70,
+        120
+      ]
+    },
+    "B": {
+      "route": "sweep",
+      "quiet_ms": [
+        70,
+        70,
+        120
+      ]
+    },
+    "C": {
+      "route": "reference",
+      "quiet_ms": [
+        30,
+        70,
+        70,
+        120
+      ]
+    }
+  }
+}
