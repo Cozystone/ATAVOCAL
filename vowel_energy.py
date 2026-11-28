@@ -8,7 +8,7 @@ import win32pdh as pdh
 from vowels import Mouth, RATE
 
 
-def run():
+def run(native=False):
     query = pdh.OpenQuery()
     counter = pdh.AddCounter(query, r"\Energy Meter(RAPL_Package0_PKG)\Energy")
 
@@ -18,6 +18,12 @@ def run():
 
     seq = np.random.default_rng(42).random((100, 8))
     mouths = [Mouth(rate=RATE, resonant=True, clear=flag) for flag in (False, True)]
+    output_rate = RATE
+    if native:
+        from chimera_native import ChimeraMouth
+
+        mouths = [ChimeraMouth(), ChimeraMouth()]
+        output_rate = mouths[0].rate
     for m in mouths:
         m.speak(seq[0])
 
@@ -35,7 +41,7 @@ def run():
             mode=mode,
             seconds=time.perf_counter() - start,
             package_J=joules() - j,
-            audio_s=samples / RATE,
+            audio_s=samples / output_rate,
         )
 
     rows = [window(None)]
@@ -48,9 +54,15 @@ def run():
         row["incremental_J_per_audio_s"] = (
             row["package_J"] - base * row["seconds"]
         ) / row["audio_s"]
-    Path("vowel_energy.json").write_text(json.dumps(rows, indent=2))
+    Path("chimera_energy.json" if native else "vowel_energy.json").write_text(
+        json.dumps(rows, indent=2)
+    )
     pdh.CloseQuery(query)
 
 
 if __name__ == "__main__":
-    run()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--chimera", action="store_true")
+    run(parser.parse_args().chimera)

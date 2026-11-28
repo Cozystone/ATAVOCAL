@@ -1,0 +1,3 @@
+[submodule "upstream/chimera"]
+	path = upstream/chimera
+	url = https://github.com/jamesondh/chimera-vocal-synth.git

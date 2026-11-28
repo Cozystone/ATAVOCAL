@@ -1,0 +1,112 @@
+[
+  {
+    "mode": null,
+    "seconds": 2.001670400000876,
+    "package_J": 197.0244450001046,
+    "audio_s": 0.0
+  },
+  {
+    "mode": 0,
+    "seconds": 4.704223400000046,
+    "package_J": 506.4325949992053,
+    "audio_s": 20.0,
+    "incremental_J_per_audio_s": 2.3849196728987097
+  },
+  {
+    "mode": null,
+    "seconds": 2.000853499997902,
+    "package_J": 193.2839999999851,
+    "audio_s": 0.0
+  },
+  {
+    "mode": 1,
+    "seconds": 4.601355700000568,
+    "package_J": 513.3472199998796,
+    "audio_s": 20.0,
+    "incremental_J_per_audio_s": 3.18321369030202
+  },
+  {
+    "mode": null,
+    "seconds": 2.0023195000030682,
+    "package_J": 197.9411849998869,
+    "audio_s": 0.0
+  },
+  {
+    "mode": 1,
+    "seconds": 4.67952200000218,
+    "package_J": 513.4123950009234,
+    "audio_s": 20.0,
+    "incremental_J_per_audio_s": 1.522394444102062
+  },
+  {
+    "mode": null,
+    "seconds": 2.000956600000791,
+    "package_J": 215.22334500029683,
+    "audio_s": 0.0
+  },
+  {
+    "mode": 0,
+    "seconds": 4.638016799999605,
+    "package_J": 501.16700999904424,
+    "audio_s": 20.0,
+    "incremental_J_per_audio_s": 1.0498309371149446
+  },
+  {
+    "mode": null,
+    "seconds": 2.0007451999990735,
+    "package_J": 199.07068499969319,
+    "audio_s": 0.0
+  },
+  {
+    "mode": 0,
+    "seconds": 4.709828999999445,
+    "package_J": 528.3305999999866,
+    "audio_s": 20.0,
+    "incremental_J_per_audio_s": 3.137074274836107
+  },
+  {
+    "mode": null,
+    "seconds": 2.0010371999997005,
+    "package_J": 196.52444999990985,
+    "audio_s": 0.0
+  },
+  {
+    "mode": 1,
+    "seconds": 4.691839900002378,
+    "package_J": 627.0094800000079,
+    "audio_s": 20.0,
+    "incremental_J_per_audio_s": 5.5099109425601345
+  },
+  {
+    "mode": null,
+    "seconds": 2.0028382999989844,
+    "package_J": 244.5282900002785,
+    "audio_s": 0.0
+  },
+  {
+    "mode": 1,
+    "seconds": 4.671594899999036,
+    "package_J": 536.931404999923,
+    "audio_s": 20.0,
+    "incremental_J_per_audio_s": -1.026036812615041
+  },
+  {
+    "mode": null,
+    "seconds": 2.001144800000475,
+    "package_J": 233.26374000217766,
+    "audio_s": 0.0
+  },
+  {
+    "mode": 0,
+    "seconds": 4.730754399999569,
+    "package_J": 537.4174049999565,
+    "audio_s": 20.0,
+    "incremental_J_per_audio_s": -0.7220168936304219
+  },
+  {
+    "mode": null,
+    "seconds": 2.001945699998032,
+    "package_J": 233.7097349986434,
+    "audio_s": 0.0
+  }
+]

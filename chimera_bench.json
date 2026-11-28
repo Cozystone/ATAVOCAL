@@ -1,0 +1,26 @@
+[
+  {
+    "sparse": false,
+    "writes": 20,
+    "cpu_ms": 312.5,
+    "p95_ms": 1.454415
+  },
+  {
+    "sparse": true,
+    "writes": 20,
+    "cpu_ms": 328.125,
+    "p95_ms": 16.69005
+  },
+  {
+    "sparse": true,
+    "writes": 20,
+    "cpu_ms": 328.125,
+    "p95_ms": 16.42897
+  },
+  {
+    "sparse": false,
+    "writes": 20,
+    "cpu_ms": 328.125,
+    "p95_ms": 2.02298
+  }
+]

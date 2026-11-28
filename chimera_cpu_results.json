@@ -1,0 +1,26 @@
+{
+  "measurements": [
+    {
+      "build": "portable",
+      "median_ms": 28.779049999999998,
+      "p95_ms": 36.203979999999994
+    },
+    {
+      "build": "native",
+      "median_ms": 26.992199999999997,
+      "p95_ms": 32.74988
+    },
+    {
+      "build": "native",
+      "median_ms": 39.9862,
+      "p95_ms": 50.672965
+    },
+    {
+      "build": "portable",
+      "median_ms": 43.58985,
+      "p95_ms": 54.329989999999995
+    }
+  ],
+  "identical": true,
+  "max_delta": 0.0
+}

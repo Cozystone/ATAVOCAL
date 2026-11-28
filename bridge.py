@@ -6,7 +6,7 @@ from memory import VocalMemory
 
 
 class VocalBridge:
-    def __init__(self, gestures, seed=1, **body_options):
+    def __init__(self, gestures, seed=1, *, backend="legacy", **body_options):
         self.gestures = np.array(gestures, dtype=float, copy=True)
         if (
             self.gestures.ndim != 2
@@ -20,7 +20,14 @@ class VocalBridge:
             (self.gestures < 0) | (self.gestures > 1)
         ):
             raise ValueError("gesture outside [0,1]")
-        self.mouth = Mouth(**body_options)
+        if backend == "chimera":
+            from chimera_native import ChimeraMouth
+
+            self.mouth = ChimeraMouth(**body_options)
+        elif backend == "legacy":
+            self.mouth = Mouth(**body_options)
+        else:
+            raise ValueError("unknown vocal backend")
         self.ear = Ear(self.mouth.rate)
         self.memory = VocalMemory(seed)
         self.heard = np.zeros(22)
