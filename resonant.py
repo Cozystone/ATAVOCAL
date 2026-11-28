@@ -18,6 +18,7 @@ def resonant_frame(
     tract,
     clear=False,
     articulate=False,
+    contact=False,
 ):
     _, _, adduction, jaw, front, height, rounding, velum = q
     # Smooth resonances across *continuous* articulations; no vowel lookup.
@@ -54,6 +55,33 @@ def resonant_frame(
         # a small turbulent gap or a seal as the tongue rises.
         constriction = min(1.0, max(0.0, (height - 0.91) / 0.09)) * (1.0 - 0.35 * jaw)
         lip_open *= 1.0 - constriction**3
+    if contact:
+        # Positive overlap compresses soft tissue: area stays zero while
+        # the underlying tongue or lip actuator continues moving.
+        lip = min(1.0, max(0.0, (0.95 - rounding) / 0.14))
+        tip = min(
+            1.0,
+            max(
+                0.0, (0.88 - height + 0.12 * jaw + 0.75 * max(0.0, 0.82 - front)) / 0.14
+            ),
+        )
+        dorsum = min(
+            1.0,
+            max(
+                0.0, (0.88 - height + 0.12 * jaw + 0.70 * max(0.0, front - 0.57)) / 0.14
+            ),
+        )
+        lip_open = lip * tip * dorsum
+        tract[18:21] = lip, tip, dorsum
+        if min(lip, tip, dorsum) < 0.7:
+            tract[24] = (
+                0.05 if lip <= min(tip, dorsum) else 0.96 if tip < dorsum else 0.43
+            )
+        vent = max(0.0, (velum - 0.08) / 0.92)
+        inlet = 0.4 + 0.2 * (1 - adduction)
+        outlet = 4 * lip_open + 3 * vent
+        equilibrium = inlet * flow / (inlet + outlet)
+        relaxation = 1 - math.exp(-(inlet + outlet) / (rate * 0.011))
     trapped = flow * (1.0 - lip_open)
     release = max(0.0, tract[12] - trapped)
     tract[12] += 0.45 * (trapped - tract[12])
@@ -66,6 +94,8 @@ def resonant_frame(
         nasal_a = 2 * nasal_r * math.cos(math.tau * 280 / (length_scale * rate))
         jet_r = math.exp(-math.pi * 1250 / rate)
         jet_a = 2 * jet_r * math.cos(math.tau * (1550 + 2950 * front) / rate)
+    if contact:
+        jet_a = 2 * jet_r * math.cos(math.tau * (850 + 3600 * tract[24]) / rate)
     for i in range(len(out)):
         state[2] = (1664525 * int(state[2]) + 1013904223) % 4294967296
         noise = state[2] / 2147483648.0 - 1.0
@@ -89,7 +119,15 @@ def resonant_frame(
         turbulence = (noise - 0.78 * tract[9]) * (
             0.68 * (1.0 - source_mix) + 0.016 + 0.05 * load
         )
-        v = flow * (pulse * source_mix * 0.7 + turbulence)
+        drive = flow
+        if contact:
+            # Compliant chamber with parallel oral and nasal outlets.
+            tract[17] += relaxation * (equilibrium - tract[17])
+            drive = max(0.0, flow - tract[17])
+            tract[21] = 4 * lip_open * tract[17]
+            tract[22] = 3 * vent * tract[17]
+            tract[23] = drive * inlet
+        v = drive * (pulse * source_mix * 0.7 + turbulence)
         for j in range(4):
             p = j * 2
             y = poles[j, 2] * v + poles[j, 0] * tract[p] + poles[j, 1] * tract[p + 1]
@@ -117,10 +155,17 @@ def resonant_frame(
             )
             tract[16], tract[15] = tract[15], jet
             raw = oral + 0.58 * velum * nasal
-            raw += jet * (
-                flow * 2.8 * constriction**2 * lip_open * (1 - velum)
-                + 5 * release * math.exp(-4 * i / len(out))
-            )
+            if contact:
+                # Excess pressure drives the transient as the oral aperture reopens.
+                raw += jet * (
+                    3.2 * tract[21] * max(0.0, tract[17] - 0.1 * flow)
+                    + drive * 2.8 * constriction**2 * lip_open * (1 - velum)
+                )
+            else:
+                raw += jet * (
+                    flow * 2.8 * constriction**2 * lip_open * (1 - velum)
+                    + 5 * release * math.exp(-4 * i / len(out))
+                )
         elif clear:
             raw += (
                 flow

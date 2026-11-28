@@ -36,6 +36,7 @@ def _render(
     tract,
     clear,
     articulate,
+    contact,
 ):
     n = len(right)
     areas = np.empty(n)
@@ -76,6 +77,7 @@ def _render(
                 tract,
                 clear,
                 articulate,
+                contact,
             )
             continue
         for j in range(n):
@@ -132,6 +134,7 @@ class Mouth:
         resonant=False,
         clear=False,
         articulate=False,
+        contact=False,
     ):
         if rate not in (16000, 24000, 48000) or not 0.7 <= size <= 1.5:
             raise ValueError("unsupported sample rate or tract scale")
@@ -140,10 +143,14 @@ class Mouth:
             raise ValueError("invalid section count")
         self.rate = rate
         self.shaped = shaped
+        self.contact = contact
+        articulate = articulate or contact
         self.resonant = resonant or clear or articulate
         self.articulate = articulate
         self.clear = clear or articulate
-        self.tract = np.zeros(17 if articulate else 13 if self.resonant else 0)
+        self.tract = np.zeros(
+            25 if contact else 17 if articulate else 13 if self.resonant else 0
+        )
         self.q = np.full(8, 0.5)
         self.velocity = np.zeros(8)
         self.state = np.array([1.0, 0.0, 123.0, 0.0, 0.0, 0.0, 0.0])
@@ -185,6 +192,7 @@ class Mouth:
             self.tract,
             self.clear,
             self.articulate,
+            self.contact,
         )
         return out
 
