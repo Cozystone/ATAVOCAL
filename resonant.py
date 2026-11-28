@@ -62,7 +62,15 @@ def resonant_frame(
         tip = min(
             1.0,
             max(
-                0.0, (0.88 - height + 0.12 * jaw + 0.75 * max(0.0, 0.82 - front)) / 0.14
+                0.0,
+                (
+                    0.88
+                    - height
+                    + 0.12 * jaw
+                    + 0.75 * max(0.0, 0.82 - front)
+                    - 0.11 * max(0.0, min(1.0, (front - 0.65) / 0.20)) * (1.0 - jaw)
+                )
+                / 0.14,
             ),
         )
         dorsum = min(
@@ -118,13 +126,13 @@ def resonant_frame(
             pulse = -peak / (end - peak) * (math.pi / 2) * math.sin(math.pi * u / 2)
         if contact and peak <= phase < end:
             # Close continuously at both boundaries, preserving pulse integral.
-            pulse = -1.5*peak/(end-peak)*math.sin(math.pi*u)**3
+            pulse = -1.5 * peak / (end - peak) * math.sin(math.pi * u) ** 3
         turbulence = (noise - 0.78 * tract[9]) * (
             0.68 * (1.0 - source_mix) + 0.016 + 0.05 * load
         )
         if contact:
             # Aspiration follows glottal opening and aerodynamic drive.
-            turbulence *= (1.-source_mix)**2 + .025
+            turbulence *= (1.0 - source_mix) ** 2 + 0.025
         drive = flow
         if contact:
             # Compliant chamber with parallel oral and nasal outlets.
