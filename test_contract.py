@@ -6,8 +6,10 @@ from bridge import VocalBridge
 
 class Contracts(unittest.TestCase):
     def test_breath_and_repeatability(self):
-        for shaped in (False, True):
-            a, b = Mouth(shaped=shaped), Mouth(shaped=shaped)
+        for shaped, resonant in ((False, False), (True, False), (True, True)):
+            a, b = Mouth(shaped=shaped, resonant=resonant), Mouth(
+                shaped=shaped, resonant=resonant
+            )
             g = np.full(8, 0.6)
             g[0] = 1
             for i in range(45):

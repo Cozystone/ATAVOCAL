@@ -3,6 +3,7 @@
 import math
 import numpy as np
 from numba import njit
+from resonant import resonant_frame
 
 
 @njit
@@ -19,7 +20,21 @@ def _pulse(phase, opening, skew, sharpness):
 
 
 @njit
-def _render(q, velocity, state, right, left, goal, stiffness, load, rate, out, shaped):
+def _render(
+    q,
+    velocity,
+    state,
+    right,
+    left,
+    goal,
+    stiffness,
+    load,
+    rate,
+    out,
+    shaped,
+    resonant,
+    tract,
+):
     n = len(right)
     areas = np.empty(n)
     reflections = np.empty(n - 1)
@@ -46,6 +61,19 @@ def _render(q, velocity, state, right, left, goal, stiffness, load, rate, out, s
             1 + 0.014 * load * math.sin(state[5])
         )
         state[5] = (state[5] + 0.01 * math.tau * 5.3) % math.tau
+        if resonant:
+            resonant_frame(
+                out[t : t + step],
+                q,
+                flow,
+                pitch,
+                load,
+                rate,
+                n * 343 / (rate * 0.17),
+                state,
+                tract,
+            )
+            continue
         for j in range(n):
             x = (j + 0.5) / n
             area = (0.8 + 1.7 * jaw * x) * (
@@ -91,7 +119,9 @@ def _render(q, velocity, state, right, left, goal, stiffness, load, rate, out, s
 
 
 class Mouth:
-    def __init__(self, rate=16000, size=1.0, sections=None, shaped=False):
+    def __init__(
+        self, rate=16000, size=1.0, sections=None, shaped=False, resonant=False
+    ):
         if rate not in (16000, 24000, 48000) or not 0.7 <= size <= 1.5:
             raise ValueError("unsupported sample rate or tract scale")
         n = round(rate * 0.17 * size / 343) if sections is None else sections
@@ -99,6 +129,8 @@ class Mouth:
             raise ValueError("invalid section count")
         self.rate = rate
         self.shaped = shaped
+        self.resonant = resonant
+        self.tract = np.zeros(13 if resonant else 0)
         self.q = np.full(8, 0.5)
         self.velocity = np.zeros(8)
         self.state = np.array([1.0, 0.0, 123.0, 0.0, 0.0, 0.0, 0.0])
@@ -129,6 +161,8 @@ class Mouth:
             self.rate,
             out,
             self.shaped,
+            self.resonant,
+            self.tract,
         )
         return out
 

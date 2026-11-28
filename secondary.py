@@ -16,9 +16,9 @@ def shape(x):
     return bands - bands.mean(axis=-1, keepdims=True)
 
 
-def life(seed):
+def life(seed, **mouth_options):
     rng = np.random.default_rng(seed)
-    m = Mouth()
+    m = Mouth(**mouth_options)
     e = Ear(m.rate)
     models = [VocalMemory(seed), VocalMemory(seed)]
     heard = np.zeros(22)
@@ -31,7 +31,7 @@ def life(seed):
         heard = y
     rows = []
     for size in (1.0, 1.2):
-        teacher = Mouth(size=size)
+        teacher = Mouth(size=size, **mouth_options)
         for trial in range(32):
             inhale = np.full(8, 0.5)
             inhale[0] = 0

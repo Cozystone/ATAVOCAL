@@ -1,0 +1,75 @@
+"""Reduced source-filter realization of the same eight vocal actuators."""
+
+import math
+from numba import njit
+import numpy as np
+
+
+@njit
+def resonant_frame(out, q, flow, pitch, load, rate, length_scale, state, tract):
+    _, _, adduction, jaw, front, height, rounding, velum = q
+    # Smooth resonances across *continuous* articulations; no vowel lookup.
+    lip_open = max(0.0, 1.0 - rounding**8)
+    open_space = jaw * (1.0 - 0.68 * height)
+    f1 = (255.0 + 635.0 * open_space) / length_scale
+    f2 = (
+        940.0 + 1440.0 * front - 0.39 * rounding * 1000.0 + 220.0 * (1.0 - height)
+    ) / length_scale
+    f2 = max(f1 + 370.0, f2)
+    f3 = (2480.0 + 640.0 * front - 340.0 * rounding) / length_scale
+    f3 = max(f2 + 400.0, f3)
+    freqs = (f1, f2, f3, (3700.0 + 280.0 * jaw) / length_scale)
+    widths = (
+        62.0 + 64.0 * (1.0 - adduction) + 45.0 * velum,
+        90.0 + 65.0 * (1.0 - adduction),
+        155.0,
+        240.0,
+    )
+    poles = np.empty((4, 3))
+    for j in range(4):
+        r = math.exp(-math.pi * widths[j] / rate)
+        a = 2 * r * math.cos(math.tau * freqs[j] / rate)
+        poles[j, 0] = a
+        poles[j, 1] = -r * r
+        poles[j, 2] = 1 - a + r * r
+    trapped = flow * (1.0 - lip_open)
+    release = max(0.0, tract[12] - trapped)
+    tract[12] += 0.45 * (trapped - tract[12])
+    source_mix = adduction * adduction * (3.0 - 2.0 * adduction)
+    dc = math.exp(-math.tau * 55 / rate)
+    for i in range(len(out)):
+        state[2] = (1664525 * int(state[2]) + 1013904223) % 4294967296
+        noise = state[2] / 2147483648.0 - 1.0
+        tract[9] += 0.16 * (noise - tract[9])
+        state[1] = (state[1] + pitch * (1.0 + 0.0006 * tract[9]) / rate) % 1.0
+        phase = state[1]
+        # Derivative of two joined raised cosines, with a faster glottal closure.
+        peak = 0.41
+        end = 0.74 - 0.14 * source_mix
+        pulse = 0.0
+        if phase < peak:
+            pulse = math.sin(math.pi * phase / peak)
+        elif phase < end:
+            pulse = (
+                -peak / (end - peak) * math.sin(math.pi * (phase - peak) / (end - peak))
+            )
+        turbulence = (noise - 0.78 * tract[9]) * (
+            0.68 * (1.0 - source_mix) + 0.016 + 0.05 * load
+        )
+        v = flow * (pulse * source_mix * 0.7 + turbulence)
+        for j in range(4):
+            p = j * 2
+            y = poles[j, 2] * v + poles[j, 0] * tract[p] + poles[j, 1] * tract[p + 1]
+            tract[p + 1] = tract[p]
+            tract[p] = y
+            v = y
+        tract[8] += (1.0 - math.exp(-math.tau * 420 / rate)) * (v - tract[8])
+        oral = lip_open * (v - velum * 0.45 * tract[8])
+        raw = (
+            oral
+            + velum * 0.30 * tract[8]
+            + noise * release * math.exp(-4 * i / len(out))
+        )
+        radiated = raw - tract[10] + dc * tract[11]
+        tract[10], tract[11] = raw, radiated
+        out[i] = math.tanh(0.72 * radiated)
