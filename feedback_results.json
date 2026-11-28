@@ -1,0 +1,562 @@
+[
+  {
+    "vowel": 0,
+    "trial": 0,
+    "state": "off",
+    "spectrum_rmse": 0.1120144953356696,
+    "formant_log_error": 0.015205529718566785
+  },
+  {
+    "vowel": 0,
+    "trial": 0,
+    "state": "on",
+    "spectrum_rmse": 0.006714996179850953,
+    "formant_log_error": 0.001281563359084317
+  },
+  {
+    "vowel": 0,
+    "trial": 1,
+    "state": "off",
+    "spectrum_rmse": 0.9995059341251925,
+    "formant_log_error": 0.193220173943831
+  },
+  {
+    "vowel": 0,
+    "trial": 1,
+    "state": "on",
+    "spectrum_rmse": 0.2313190379540165,
+    "formant_log_error": 0.03515119032939494
+  },
+  {
+    "vowel": 0,
+    "trial": 2,
+    "state": "off",
+    "spectrum_rmse": 0.38237999491863256,
+    "formant_log_error": 0.08594380554506403
+  },
+  {
+    "vowel": 0,
+    "trial": 2,
+    "state": "on",
+    "spectrum_rmse": 0.0616482569144138,
+    "formant_log_error": 0.00835506517389624
+  },
+  {
+    "vowel": 0,
+    "trial": 3,
+    "state": "off",
+    "spectrum_rmse": 0.5193614541180807,
+    "formant_log_error": 0.12340452612297606
+  },
+  {
+    "vowel": 0,
+    "trial": 3,
+    "state": "on",
+    "spectrum_rmse": 0.17723566552648048,
+    "formant_log_error": 0.017208914559751078
+  },
+  {
+    "vowel": 0,
+    "trial": 4,
+    "state": "off",
+    "spectrum_rmse": 0.17459969436141984,
+    "formant_log_error": 0.03805884833524747
+  },
+  {
+    "vowel": 0,
+    "trial": 4,
+    "state": "on",
+    "spectrum_rmse": 0.022738126391422774,
+    "formant_log_error": 0.00208598679844355
+  },
+  {
+    "vowel": 0,
+    "trial": 5,
+    "state": "off",
+    "spectrum_rmse": 0.2502833158009749,
+    "formant_log_error": 0.07388745696359209
+  },
+  {
+    "vowel": 0,
+    "trial": 5,
+    "state": "on",
+    "spectrum_rmse": 0.048581979585957544,
+    "formant_log_error": 0.005652328120962759
+  },
+  {
+    "vowel": 0,
+    "trial": 6,
+    "state": "off",
+    "spectrum_rmse": 0.9177192469361418,
+    "formant_log_error": 0.18150533926458629
+  },
+  {
+    "vowel": 0,
+    "trial": 6,
+    "state": "on",
+    "spectrum_rmse": 0.1769140674594284,
+    "formant_log_error": 0.026200322866454552
+  },
+  {
+    "vowel": 0,
+    "trial": 7,
+    "state": "off",
+    "spectrum_rmse": 0.6533523879676173,
+    "formant_log_error": 0.16726583973089637
+  },
+  {
+    "vowel": 0,
+    "trial": 7,
+    "state": "on",
+    "spectrum_rmse": 0.22039568280014143,
+    "formant_log_error": 0.02230398610375268
+  },
+  {
+    "vowel": 1,
+    "trial": 0,
+    "state": "off",
+    "spectrum_rmse": 0.3319355412069915,
+    "formant_log_error": 0.034247303532994745
+  },
+  {
+    "vowel": 1,
+    "trial": 0,
+    "state": "on",
+    "spectrum_rmse": 0.017783666301807298,
+    "formant_log_error": 0.005693278841007467
+  },
+  {
+    "vowel": 1,
+    "trial": 1,
+    "state": "off",
+    "spectrum_rmse": 0.4114077703765165,
+    "formant_log_error": 0.030892681603094645
+  },
+  {
+    "vowel": 1,
+    "trial": 1,
+    "state": "on",
+    "spectrum_rmse": 0.015726482590080058,
+    "formant_log_error": 0.003643349905841065
+  },
+  {
+    "vowel": 1,
+    "trial": 2,
+    "state": "off",
+    "spectrum_rmse": 0.39909975643040996,
+    "formant_log_error": 0.0767930911989892
+  },
+  {
+    "vowel": 1,
+    "trial": 2,
+    "state": "on",
+    "spectrum_rmse": 0.019724355727626514,
+    "formant_log_error": 0.008524666122193578
+  },
+  {
+    "vowel": 1,
+    "trial": 3,
+    "state": "off",
+    "spectrum_rmse": 0.31657726298593736,
+    "formant_log_error": 0.04037565831180793
+  },
+  {
+    "vowel": 1,
+    "trial": 3,
+    "state": "on",
+    "spectrum_rmse": 0.015368493354647787,
+    "formant_log_error": 0.00046451601983296995
+  },
+  {
+    "vowel": 1,
+    "trial": 4,
+    "state": "off",
+    "spectrum_rmse": 0.6610031506460977,
+    "formant_log_error": 0.0949922841612917
+  },
+  {
+    "vowel": 1,
+    "trial": 4,
+    "state": "on",
+    "spectrum_rmse": 0.018511874940806586,
+    "formant_log_error": 0.004532719294168452
+  },
+  {
+    "vowel": 1,
+    "trial": 5,
+    "state": "off",
+    "spectrum_rmse": 0.4354315935832637,
+    "formant_log_error": 0.09644327651325077
+  },
+  {
+    "vowel": 1,
+    "trial": 5,
+    "state": "on",
+    "spectrum_rmse": 0.042669762989290205,
+    "formant_log_error": 0.014148123777655331
+  },
+  {
+    "vowel": 1,
+    "trial": 6,
+    "state": "off",
+    "spectrum_rmse": 0.4452371401768574,
+    "formant_log_error": 0.10149467955036169
+  },
+  {
+    "vowel": 1,
+    "trial": 6,
+    "state": "on",
+    "spectrum_rmse": 0.015379452681754176,
+    "formant_log_error": 0.005638185587590923
+  },
+  {
+    "vowel": 1,
+    "trial": 7,
+    "state": "off",
+    "spectrum_rmse": 0.2351084428881064,
+    "formant_log_error": 0.07531744012293369
+  },
+  {
+    "vowel": 1,
+    "trial": 7,
+    "state": "on",
+    "spectrum_rmse": 0.01985345108703842,
+    "formant_log_error": 0.009347342195457126
+  },
+  {
+    "vowel": 2,
+    "trial": 0,
+    "state": "off",
+    "spectrum_rmse": 0.788588006889896,
+    "formant_log_error": 0.20260113842004893
+  },
+  {
+    "vowel": 2,
+    "trial": 0,
+    "state": "on",
+    "spectrum_rmse": 0.0362110907633017,
+    "formant_log_error": 0.01236293527847822
+  },
+  {
+    "vowel": 2,
+    "trial": 1,
+    "state": "off",
+    "spectrum_rmse": 0.5540532265534106,
+    "formant_log_error": 0.15621488796840927
+  },
+  {
+    "vowel": 2,
+    "trial": 1,
+    "state": "on",
+    "spectrum_rmse": 0.023325245504680753,
+    "formant_log_error": 0.005831587702455743
+  },
+  {
+    "vowel": 2,
+    "trial": 2,
+    "state": "off",
+    "spectrum_rmse": 0.290210566300412,
+    "formant_log_error": 0.09173406539360834
+  },
+  {
+    "vowel": 2,
+    "trial": 2,
+    "state": "on",
+    "spectrum_rmse": 0.0923856527473049,
+    "formant_log_error": 0.00887604503613309
+  },
+  {
+    "vowel": 2,
+    "trial": 3,
+    "state": "off",
+    "spectrum_rmse": 0.301679272386395,
+    "formant_log_error": 0.07519887492480774
+  },
+  {
+    "vowel": 2,
+    "trial": 3,
+    "state": "on",
+    "spectrum_rmse": 0.09045747590764099,
+    "formant_log_error": 0.008728844019452337
+  },
+  {
+    "vowel": 2,
+    "trial": 4,
+    "state": "off",
+    "spectrum_rmse": 0.20807381901554609,
+    "formant_log_error": 0.06321918426726698
+  },
+  {
+    "vowel": 2,
+    "trial": 4,
+    "state": "on",
+    "spectrum_rmse": 0.0204849718989004,
+    "formant_log_error": 0.0015376657637201725
+  },
+  {
+    "vowel": 2,
+    "trial": 5,
+    "state": "off",
+    "spectrum_rmse": 0.5666047627661704,
+    "formant_log_error": 0.16488408875848745
+  },
+  {
+    "vowel": 2,
+    "trial": 5,
+    "state": "on",
+    "spectrum_rmse": 0.05693968320589463,
+    "formant_log_error": 0.005680640327064862
+  },
+  {
+    "vowel": 2,
+    "trial": 6,
+    "state": "off",
+    "spectrum_rmse": 0.35711125631276014,
+    "formant_log_error": 0.07796090267179022
+  },
+  {
+    "vowel": 2,
+    "trial": 6,
+    "state": "on",
+    "spectrum_rmse": 0.07274040809236465,
+    "formant_log_error": 0.0074994526803499936
+  },
+  {
+    "vowel": 2,
+    "trial": 7,
+    "state": "off",
+    "spectrum_rmse": 0.8364036974231339,
+    "formant_log_error": 0.21228423225864887
+  },
+  {
+    "vowel": 2,
+    "trial": 7,
+    "state": "on",
+    "spectrum_rmse": 0.08810697463863312,
+    "formant_log_error": 0.010838464271371797
+  },
+  {
+    "vowel": 3,
+    "trial": 0,
+    "state": "off",
+    "spectrum_rmse": 0.9600788473499022,
+    "formant_log_error": 0.2849503889826245
+  },
+  {
+    "vowel": 3,
+    "trial": 0,
+    "state": "on",
+    "spectrum_rmse": 0.017687508812170315,
+    "formant_log_error": 0.005594647183831815
+  },
+  {
+    "vowel": 3,
+    "trial": 1,
+    "state": "off",
+    "spectrum_rmse": 0.5381283347930573,
+    "formant_log_error": 0.18301251721369108
+  },
+  {
+    "vowel": 3,
+    "trial": 1,
+    "state": "on",
+    "spectrum_rmse": 0.11663729768524773,
+    "formant_log_error": 0.043150861935936397
+  },
+  {
+    "vowel": 3,
+    "trial": 2,
+    "state": "off",
+    "spectrum_rmse": 0.07407409399098965,
+    "formant_log_error": 0.02883600636512166
+  },
+  {
+    "vowel": 3,
+    "trial": 2,
+    "state": "on",
+    "spectrum_rmse": 0.01400686142538508,
+    "formant_log_error": 0.004448105410867547
+  },
+  {
+    "vowel": 3,
+    "trial": 3,
+    "state": "off",
+    "spectrum_rmse": 0.7513883934957025,
+    "formant_log_error": 0.12455598422013237
+  },
+  {
+    "vowel": 3,
+    "trial": 3,
+    "state": "on",
+    "spectrum_rmse": 0.6922552781085276,
+    "formant_log_error": 0.1562500079164535
+  },
+  {
+    "vowel": 3,
+    "trial": 4,
+    "state": "off",
+    "spectrum_rmse": 0.33428387750001237,
+    "formant_log_error": 0.13466619871450267
+  },
+  {
+    "vowel": 3,
+    "trial": 4,
+    "state": "on",
+    "spectrum_rmse": 0.020233036587645567,
+    "formant_log_error": 0.004868522327820968
+  },
+  {
+    "vowel": 3,
+    "trial": 5,
+    "state": "off",
+    "spectrum_rmse": 0.2855172977809539,
+    "formant_log_error": 0.11525912362301131
+  },
+  {
+    "vowel": 3,
+    "trial": 5,
+    "state": "on",
+    "spectrum_rmse": 0.19544072383624914,
+    "formant_log_error": 0.06368905658372974
+  },
+  {
+    "vowel": 3,
+    "trial": 6,
+    "state": "off",
+    "spectrum_rmse": 2.1358718683787656,
+    "formant_log_error": 1.032888356712638
+  },
+  {
+    "vowel": 3,
+    "trial": 6,
+    "state": "on",
+    "spectrum_rmse": 2.1743438800775374,
+    "formant_log_error": 0.842732883050871
+  },
+  {
+    "vowel": 3,
+    "trial": 7,
+    "state": "off",
+    "spectrum_rmse": 2.214198017532241,
+    "formant_log_error": 1.0314015656855553
+  },
+  {
+    "vowel": 3,
+    "trial": 7,
+    "state": "on",
+    "spectrum_rmse": 2.274675136720245,
+    "formant_log_error": 0.8231669738530537
+  },
+  {
+    "vowel": 4,
+    "trial": 0,
+    "state": "off",
+    "spectrum_rmse": 0.9496052192293546,
+    "formant_log_error": 0.22657108966697614
+  },
+  {
+    "vowel": 4,
+    "trial": 0,
+    "state": "on",
+    "spectrum_rmse": 0.011056774135343301,
+    "formant_log_error": 0.0030582236010272025
+  },
+  {
+    "vowel": 4,
+    "trial": 1,
+    "state": "off",
+    "spectrum_rmse": 0.8408469459927056,
+    "formant_log_error": 0.17681138480061642
+  },
+  {
+    "vowel": 4,
+    "trial": 1,
+    "state": "on",
+    "spectrum_rmse": 0.02118263860461741,
+    "formant_log_error": 0.005654029811493601
+  },
+  {
+    "vowel": 4,
+    "trial": 2,
+    "state": "off",
+    "spectrum_rmse": 0.876150511215079,
+    "formant_log_error": 0.18256412006510883
+  },
+  {
+    "vowel": 4,
+    "trial": 2,
+    "state": "on",
+    "spectrum_rmse": 0.05164993597480283,
+    "formant_log_error": 0.00816748981179594
+  },
+  {
+    "vowel": 4,
+    "trial": 3,
+    "state": "off",
+    "spectrum_rmse": 0.9036910649790219,
+    "formant_log_error": 0.1992712002345628
+  },
+  {
+    "vowel": 4,
+    "trial": 3,
+    "state": "on",
+    "spectrum_rmse": 0.0237428595610816,
+    "formant_log_error": 0.0071244261386894485
+  },
+  {
+    "vowel": 4,
+    "trial": 4,
+    "state": "off",
+    "spectrum_rmse": 0.8416795391351617,
+    "formant_log_error": 0.2604275426069277
+  },
+  {
+    "vowel": 4,
+    "trial": 4,
+    "state": "on",
+    "spectrum_rmse": 0.027484823028678135,
+    "formant_log_error": 0.003652184728213725
+  },
+  {
+    "vowel": 4,
+    "trial": 5,
+    "state": "off",
+    "spectrum_rmse": 0.7934714421176838,
+    "formant_log_error": 0.15334966196662106
+  },
+  {
+    "vowel": 4,
+    "trial": 5,
+    "state": "on",
+    "spectrum_rmse": 0.03098613983460823,
+    "formant_log_error": 0.00891826228728817
+  },
+  {
+    "vowel": 4,
+    "trial": 6,
+    "state": "off",
+    "spectrum_rmse": 0.45240729400538715,
+    "formant_log_error": 0.10995249307691986
+  },
+  {
+    "vowel": 4,
+    "trial": 6,
+    "state": "on",
+    "spectrum_rmse": 0.008428625384173745,
+    "formant_log_error": 0.00231347741644706
+  },
+  {
+    "vowel": 4,
+    "trial": 7,
+    "state": "off",
+    "spectrum_rmse": 0.6803180913215013,
+    "formant_log_error": 0.218424984675897
+  },
+  {
+    "vowel": 4,
+    "trial": 7,
+    "state": "on",
+    "spectrum_rmse": 0.0349212261933892,
+    "formant_log_error": 0.013497494018840102
+  }
+]
