@@ -116,9 +116,15 @@ def resonant_frame(
             # Rapid but finite glottal closure carries upper harmonics into F2/F3.
             u = (phase - peak) / (end - peak)
             pulse = -peak / (end - peak) * (math.pi / 2) * math.sin(math.pi * u / 2)
+        if contact and peak <= phase < end:
+            # Close continuously at both boundaries, preserving pulse integral.
+            pulse = -1.5*peak/(end-peak)*math.sin(math.pi*u)**3
         turbulence = (noise - 0.78 * tract[9]) * (
             0.68 * (1.0 - source_mix) + 0.016 + 0.05 * load
         )
+        if contact:
+            # Aspiration follows glottal opening and aerodynamic drive.
+            turbulence *= (1.-source_mix)**2 + .025
         drive = flow
         if contact:
             # Compliant chamber with parallel oral and nasal outlets.
@@ -158,7 +164,7 @@ def resonant_frame(
             if contact:
                 # Excess pressure drives the transient as the oral aperture reopens.
                 raw += jet * (
-                    3.2 * tract[21] * max(0.0, tract[17] - 0.1 * flow)
+                    3.2 * tract[21] * max(0.0, tract[17] - equilibrium)
                     + drive * 2.8 * constriction**2 * lip_open * (1 - velum)
                 )
             else:
