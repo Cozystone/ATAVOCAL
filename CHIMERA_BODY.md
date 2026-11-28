@@ -30,3 +30,7 @@ Ryzen 9 9950X3D의 단일 몸에서 100 ms 합성 호출 p95 약 14.1 ms. 2.4초
 같은 고정 소스를 호스트 전용으로 빌드해 비교할 수 있다. 별도 CARGO_TARGET_DIR에서 RUSTFLAGS="-C target-cpu=native"로 위 빌드를 실행하고 python chimera_cpu_probe.py portable-library native-library 로 시험한다. 해당 호스트용 바이너리만 사용한다. 40개 운동 2쌍에서 최대 샘플 차이 0이었고, 양쪽 쌍 모두 중앙 시간이 감소했다. 다른 호스트·다른 명령·모든 음색의 동등성은 미검증이다. [원자료](chimera_cpu_results.json)
 
 python vowel_energy.py --chimera 는 Windows RAPL CPU 패키지의 누적 에너지를 읽는다. 구형 8채널 경로로 같은 원본 몸을 반복 사용한 데스크톱 처리량 측정이며 mode 0과 1은 복제 인스턴스다. 유휴 차감 후 8구간의 중앙값은 합성 음성 1초당 1.95 J, 범위 −1.03~5.51 J였다. 다른 부하와 기준 전력 변화가 커서 안경 전력이나 빌드 간 에너지 절감으로 해석할 수 없다. [원자료](chimera_energy.json)
+
+## 숨과 발성의 독립 조절 실험
+
+지난 문장 연결 보정은 청취자 한 명이 이전 방식을 선호했다. 그 보정을 기본 동작으로 채택하지 않는다. phonation.py는 기존 수치 운동 위에 선택적으로 폐압·성대 접촉 성향·공명 성향을 실어 주는 함수다. 중립은 항등이며 모든 원본 운동축을 계속 직접 쓸 수 있다. 접촉 성향은 후방 누설·긴장·닫힘 모양을 함께 바꾸는 제어이며 실제 성대 접촉 면적의 측정값은 아니다. 196 Hz 한 모음 2×2의 측정과 음원은 phonation_probe.py로 재생성한다. M1/M2를 재현했다는 판정이나 joule 절감 주장은 하지 않는다. 과학적 배경: https://pubmed.ncbi.nlm.nih.gov/15807029/ 및 https://pubmed.ncbi.nlm.nih.gov/24437789/
