@@ -34,6 +34,7 @@ def _render(
     shaped,
     resonant,
     tract,
+    clear,
 ):
     n = len(right)
     areas = np.empty(n)
@@ -72,6 +73,7 @@ def _render(
                 n * 343 / (rate * 0.17),
                 state,
                 tract,
+                clear,
             )
             continue
         for j in range(n):
@@ -120,7 +122,7 @@ def _render(
 
 class Mouth:
     def __init__(
-        self, rate=16000, size=1.0, sections=None, shaped=False, resonant=False
+        self, rate=16000, size=1.0, sections=None, shaped=False, resonant=False, clear=False
     ):
         if rate not in (16000, 24000, 48000) or not 0.7 <= size <= 1.5:
             raise ValueError("unsupported sample rate or tract scale")
@@ -129,8 +131,9 @@ class Mouth:
             raise ValueError("invalid section count")
         self.rate = rate
         self.shaped = shaped
-        self.resonant = resonant
-        self.tract = np.zeros(13 if resonant else 0)
+        self.resonant = resonant or clear
+        self.clear = clear
+        self.tract = np.zeros(13 if self.resonant else 0)
         self.q = np.full(8, 0.5)
         self.velocity = np.zeros(8)
         self.state = np.array([1.0, 0.0, 123.0, 0.0, 0.0, 0.0, 0.0])
@@ -163,6 +166,7 @@ class Mouth:
             self.shaped,
             self.resonant,
             self.tract,
+            self.clear,
         )
         return out
 

@@ -6,7 +6,7 @@ import numpy as np
 
 
 @njit
-def resonant_frame(out, q, flow, pitch, load, rate, length_scale, state, tract):
+def resonant_frame(out, q, flow, pitch, load, rate, length_scale, state, tract, clear=False):
     _, _, adduction, jaw, front, height, rounding, velum = q
     # Smooth resonances across *continuous* articulations; no vowel lookup.
     lip_open = max(0.0, 1.0 - rounding**8)
@@ -15,7 +15,11 @@ def resonant_frame(out, q, flow, pitch, load, rate, length_scale, state, tract):
     f2 = (
         940.0 + 1440.0 * front - 0.39 * rounding * 1000.0 + 220.0 * (1.0 - height)
     ) / length_scale
-    f2 = max(f1 + 370.0, f2)
+    if clear:
+        # Lip protrusion lengthens the exit cavity; back constrictions can
+        # bring the first two resonances closer together without crossing.
+        f2 -= (200.0 * rounding + 90.0 * (1.0-front)) / length_scale
+    f2 = max(f1 + (220.0 if clear else 370.0), f2)
     f3 = (2480.0 + 640.0 * front - 340.0 * rounding) / length_scale
     f3 = max(f2 + 400.0, f3)
     freqs = (f1, f2, f3, (3700.0 + 280.0 * jaw) / length_scale)
@@ -32,6 +36,12 @@ def resonant_frame(out, q, flow, pitch, load, rate, length_scale, state, tract):
         poles[j, 0] = a
         poles[j, 1] = -r * r
         poles[j, 2] = 1 - a + r * r
+    constriction = 0.
+    if clear:
+        # Near-contact of tongue and roof. The same channel controls a vowel,
+        # a small turbulent gap or a seal as the tongue rises.
+        constriction = min(1., max(0., (height - .91) / .09)) * (1.-.35*jaw)
+        lip_open *= 1.-constriction**3
     trapped = flow * (1.0 - lip_open)
     release = max(0.0, tract[12] - trapped)
     tract[12] += 0.45 * (trapped - tract[12])
@@ -53,6 +63,10 @@ def resonant_frame(out, q, flow, pitch, load, rate, length_scale, state, tract):
             pulse = (
                 -peak / (end - peak) * math.sin(math.pi * (phase - peak) / (end - peak))
             )
+        if clear and peak <= phase < end:
+            # Rapid but finite glottal closure carries upper harmonics into F2/F3.
+            u = (phase-peak)/(end-peak)
+            pulse = -peak/(end-peak) * (math.pi/2) * math.sin(math.pi*u/2)
         turbulence = (noise - 0.78 * tract[9]) * (
             0.68 * (1.0 - source_mix) + 0.016 + 0.05 * load
         )
@@ -70,6 +84,14 @@ def resonant_frame(out, q, flow, pitch, load, rate, length_scale, state, tract):
             + velum * 0.30 * tract[8]
             + noise * release * math.exp(-4 * i / len(out))
         )
+        if clear:
+            raw += flow * (noise-tract[9]) * .48 * constriction**2 * (1.-velum) * lip_open
         radiated = raw - tract[10] + dc * tract[11]
         tract[10], tract[11] = raw, radiated
-        out[i] = math.tanh(0.72 * radiated)
+        if clear:
+            # Keep upper resonances out of the nonlinear regime during normal use.
+            v = .19*radiated
+            out[i] = v/(1.0+.28*abs(v)) if abs(v)<1.0 else math.copysign(
+                .78125+.21875*math.tanh((abs(v)-1)*2.79), v)
+        else:
+            out[i] = math.tanh(0.72 * radiated)
