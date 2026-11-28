@@ -11,7 +11,7 @@
     "mode": "after",
     "duration": 3.154145833333333,
     "interior_gate_below_point15": 0,
-    "max_pitch_step_hz": 2.9665083595735666
+    "max_pitch_step_hz": 2.8080251587101657
   },
   {
     "example": 1,
@@ -25,6 +25,6 @@
     "mode": "after",
     "duration": 2.861458333333333,
     "interior_gate_below_point15": 0,
-    "max_pitch_step_hz": 3.0317764463958383
+    "max_pitch_step_hz": 3.880733827888548
   }
 ]

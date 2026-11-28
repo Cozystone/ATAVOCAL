@@ -11,7 +11,7 @@ from scipy.io.wavfile import read, write
 from pair_probe import gestures, motor
 
 
-def connected(track):
+def connected(track, heard_rms):
     result = track.copy()
     active = np.flatnonzero(track[:, -1] > 0.15)
     if len(active) < 4:
@@ -23,6 +23,10 @@ def connected(track):
         np.mean(np.diff(x[:, :17], axis=0, prepend=x[:1, :17]) ** 2, axis=1)
     )
     cost = 0.82 + np.minimum(0.8, 6 * gaussian_filter1d(change, 1))
+    # Quiet intervals measured on the previous rendition can consume too
+    # much time under the movement-only rule; shorten them without deleting them.
+    relative = heard_rms[start:end] / max(1e-8, heard_rms.max())
+    cost *= 0.42 + 0.58 * np.clip(relative / 0.18, 0, 1)
     axis = np.cumsum(cost) - cost / 2
     at = np.interp(np.linspace(axis[0], axis[-1], len(x)), axis, np.arange(len(x)))
     # Keep discrete voicing decisions discrete. All other drives may overlap.
@@ -76,7 +80,17 @@ def main(cli):
             track, hop = gestures(tele)
             active = np.flatnonzero(track[:, -1] > 0.15)
             inner = track[active[0] : active[-1] + 1, -1]
-            for mode, g in [("before", track), ("after", connected(track))]:
+            previous = motor(track, hop, len(ref))
+            levels = np.array(
+                [
+                    np.sqrt(np.mean(w * w))
+                    for w in np.array_split(
+                        np.pad(previous, (0, (-len(previous)) % hop)),
+                        (len(previous) + hop - 1) // hop,
+                    )
+                ]
+            )
+            for mode, g in [("before", track), ("after", connected(track, levels))]:
                 y = motor(g, hop, len(ref))
                 y *= 0.07 / np.sqrt(np.mean(y * y))
                 assert np.isfinite(y).all() and np.max(abs(y)) < 1
