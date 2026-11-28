@@ -35,6 +35,7 @@ def _render(
     resonant,
     tract,
     clear,
+    articulate,
 ):
     n = len(right)
     areas = np.empty(n)
@@ -74,6 +75,7 @@ def _render(
                 state,
                 tract,
                 clear,
+                articulate,
             )
             continue
         for j in range(n):
@@ -129,6 +131,7 @@ class Mouth:
         shaped=False,
         resonant=False,
         clear=False,
+        articulate=False,
     ):
         if rate not in (16000, 24000, 48000) or not 0.7 <= size <= 1.5:
             raise ValueError("unsupported sample rate or tract scale")
@@ -137,9 +140,10 @@ class Mouth:
             raise ValueError("invalid section count")
         self.rate = rate
         self.shaped = shaped
-        self.resonant = resonant or clear
-        self.clear = clear
-        self.tract = np.zeros(13 if self.resonant else 0)
+        self.resonant = resonant or clear or articulate
+        self.articulate = articulate
+        self.clear = clear or articulate
+        self.tract = np.zeros(17 if articulate else 13 if self.resonant else 0)
         self.q = np.full(8, 0.5)
         self.velocity = np.zeros(8)
         self.state = np.array([1.0, 0.0, 123.0, 0.0, 0.0, 0.0, 0.0])
@@ -154,10 +158,17 @@ class Mouth:
         # One command or twenty overlapping-control frames per beat.
         shape = (20, 8)
         goal = np.broadcast_to(np.asarray(goal, dtype=float), shape)
-        k = np.broadcast_to(np.asarray(stiffness, dtype=float), shape)
+        return self.speak_frames(goal, stiffness, load)
+
+    def speak_frames(self, goal, stiffness=0.55, load=0.0):
+        """Render successive 10 ms drives without padding or resetting the body."""
+        goal = np.asarray(goal, dtype=float)
+        if goal.ndim != 2 or goal.shape[1] != 8 or len(goal) == 0:
+            raise ValueError("expected nonempty frames of eight drives")
+        k = np.broadcast_to(np.asarray(stiffness, dtype=float), goal.shape)
         if not (np.isfinite(goal).all() and np.isfinite(k).all() and np.isfinite(load)):
             raise ValueError("nonfinite drive")
-        out = np.empty(self.rate // 5, np.float32)
+        out = np.empty(len(goal) * (self.rate // 100), np.float32)
         _render(
             self.q,
             self.velocity,
@@ -173,6 +184,7 @@ class Mouth:
             self.resonant,
             self.tract,
             self.clear,
+            self.articulate,
         )
         return out
 

@@ -7,7 +7,17 @@ import numpy as np
 
 @njit
 def resonant_frame(
-    out, q, flow, pitch, load, rate, length_scale, state, tract, clear=False
+    out,
+    q,
+    flow,
+    pitch,
+    load,
+    rate,
+    length_scale,
+    state,
+    tract,
+    clear=False,
+    articulate=False,
 ):
     _, _, adduction, jaw, front, height, rounding, velum = q
     # Smooth resonances across *continuous* articulations; no vowel lookup.
@@ -49,6 +59,13 @@ def resonant_frame(
     tract[12] += 0.45 * (trapped - tract[12])
     source_mix = adduction * adduction * (3.0 - 2.0 * adduction)
     dc = math.exp(-math.tau * 55 / rate)
+    if articulate:
+        # Separate oral turbulence from the nasal outlet. The resonances
+        # depend on articulation, and persist across control-frame boundaries.
+        nasal_r = math.exp(-math.pi * 95 / rate)
+        nasal_a = 2 * nasal_r * math.cos(math.tau * 280 / (length_scale * rate))
+        jet_r = math.exp(-math.pi * 1250 / rate)
+        jet_a = 2 * jet_r * math.cos(math.tau * (1550 + 2950 * front) / rate)
     for i in range(len(out)):
         state[2] = (1664525 * int(state[2]) + 1013904223) % 4294967296
         noise = state[2] / 2147483648.0 - 1.0
@@ -86,7 +103,25 @@ def resonant_frame(
             + velum * 0.30 * tract[8]
             + noise * release * math.exp(-4 * i / len(out))
         )
-        if clear:
+        if articulate:
+            nasal = (
+                (1 - nasal_a + nasal_r**2) * v
+                + nasal_a * tract[13]
+                - nasal_r**2 * tract[14]
+            )
+            tract[14], tract[13] = tract[13], nasal
+            jet = (
+                (1 - jet_r) * (noise - tract[9])
+                + jet_a * tract[15]
+                - jet_r**2 * tract[16]
+            )
+            tract[16], tract[15] = tract[15], jet
+            raw = oral + 0.58 * velum * nasal
+            raw += jet * (
+                flow * 2.8 * constriction**2 * lip_open * (1 - velum)
+                + 5 * release * math.exp(-4 * i / len(out))
+            )
+        elif clear:
             raw += (
                 flow
                 * (noise - tract[9])

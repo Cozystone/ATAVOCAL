@@ -114,7 +114,7 @@ def evaluate(clear, poses):
     return rows
 
 
-def sentence(clear, poses):
+def sentence_score(poses):
     # External performance score: 아이가 우유를 마셔요. Mouth never accepts text.
     a, e, i, o, u = poses
     neutral = (e + u) * 0.5
@@ -158,6 +158,11 @@ def sentence(clear, poses):
         [125, 152, 132, 160, 129, 145, 136, 105],
     )
     g[:, 1] = np.sqrt((hz - 85) / 245)
+    return g
+
+
+def sentence(clear, poses):
+    g = sentence_score(poses)
     g = np.pad(g, ((0, (-len(g)) % 20), (0, 0)), mode="edge")
     m = Mouth(rate=RATE, resonant=True, clear=clear)
     return np.concatenate([m.speak(frame, 0.82) for frame in g.reshape(-1, 20, 8)])
