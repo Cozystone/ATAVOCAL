@@ -1,0 +1,30 @@
+[
+  {
+    "example": 0,
+    "mode": "before",
+    "duration": 3.154145833333333,
+    "interior_gate_below_point15": 0,
+    "max_pitch_step_hz": 12.664505004882812
+  },
+  {
+    "example": 0,
+    "mode": "after",
+    "duration": 3.154145833333333,
+    "interior_gate_below_point15": 0,
+    "max_pitch_step_hz": 2.9665083595735666
+  },
+  {
+    "example": 1,
+    "mode": "before",
+    "duration": 2.861458333333333,
+    "interior_gate_below_point15": 0,
+    "max_pitch_step_hz": 11.518280029296875
+  },
+  {
+    "example": 1,
+    "mode": "after",
+    "duration": 2.861458333333333,
+    "interior_gate_below_point15": 0,
+    "max_pitch_step_hz": 3.0317764463958383
+  }
+]
